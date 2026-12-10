@@ -158,7 +158,7 @@ jobs:
       - name: Install SDK platform, build tools and NDK
         run: |
           sdkmanager --install "build-tools;${ANDROID_BUILD_TOOLS}" "ndk;${ANDROID_NDK_VERSION}"
-          # Android 17 platform (package name may carry a minor version, e.g. android-37.0)
+          # Android 17 platform (package name may carry a minor version, e.g. android-36.0)
           PLATFORM=$(sdkmanager --list 2>/dev/null | grep -o "platforms;${ANDROID_PLATFORM}[^ |]*" | sort -uV | tail -1)
           echo "Available: $(sdkmanager --list 2>/dev/null | grep -o 'platforms;android-3[6-9][^ |]*' | sort -uV | tr '\n' ' ')"
           if [ -n "$PLATFORM" ]; then sdkmanager --install "$PLATFORM"; else echo "Gradle will download the platform"; fi
@@ -197,7 +197,8 @@ jobs:
       - name: Build APKs
         run: |
           chmod +x gradlew
-          ./gradlew assembleRelease -PmkxpAbis=arm64-v8a --no-daemon --stacktrace
+          yes | "${ANDROID_HOME:-/usr/local/lib/android/sdk}/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0" >/dev/null || true
+./gradlew assembleRelease -PmkxpAbis=arm64-v8a --no-daemon --stacktrace
 
       - name: Check 16 KB alignment of packaged libraries
         run: |
