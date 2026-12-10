@@ -121,7 +121,7 @@ jobs:
           retention-days: 1
 
   # ------------------------------------------------------------------------
-  # 2. APK (ndk-build for BlackSouls/SDL + Gradle)
+  # 2. APK (ndk-build for RedHoodsWoods/SDL + Gradle)
   # ------------------------------------------------------------------------
   apk:
     name: Build APK
@@ -250,7 +250,7 @@ jobs:
       - name: Upload APKs
         uses: actions/upload-artifact@v4
         with:
-          name: BlackSouls-android-apks
+          name: RedHoodsWoods-android-apks
           path: dist/*.apk
           retention-days: 2
 
@@ -270,9 +270,9 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.tag.outputs.tag }}
-          name: "BlackSouls Android ${{ steps.tag.outputs.tag }}"
+          name: "RedHoodsWoods Android ${{ steps.tag.outputs.tag }}"
           body: |
-            ## BlackSouls Android ${{ steps.tag.outputs.tag }}
+            ## RedHoodsWoods Android ${{ steps.tag.outputs.tag }}
 
             Automated build from commit `${{ github.sha }}`.
 

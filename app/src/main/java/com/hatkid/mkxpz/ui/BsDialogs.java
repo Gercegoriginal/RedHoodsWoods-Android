@@ -41,14 +41,14 @@ import java.util.List;
  */
 public final class BsDialogs
 {
-    private static final int BG_CARD        = 0xFF1D1C1A;
-    private static final int BG_ROW         = 0xFF252320;
-    private static final int BG_TONAL       = 0xFF2A2825;
-    private static final int STROKE_SUBTLE  = 0xFF3A3631;
-    private static final int MILK_PRIMARY   = 0xFFDDD8CE;
-    private static final int ON_MILK        = 0xFF141414;
-    private static final int TEXT_PRIMARY   = 0xFFEAE5DC;
-    private static final int TEXT_SECONDARY = 0xFF9E988E;
+    private static final int BG_CARD        = 0xFF1A1013;
+    private static final int BG_ROW         = 0xFF231519;
+    private static final int BG_TONAL       = 0xFF2B161B;
+    private static final int STROKE_SUBTLE  = 0xFF4A2029;
+    private static final int MILK_PRIMARY   = 0xFFC22942;
+    private static final int ON_MILK        = 0xFFFAF2F3;
+    private static final int TEXT_PRIMARY   = 0xFFF3E9EB;
+    private static final int TEXT_SECONDARY = 0xFFA88E93;
 
     private static List<String[]> sAchCache;
 

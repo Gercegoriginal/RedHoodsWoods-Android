@@ -380,7 +380,7 @@ module BsPort
     install_hooks if !@hooked && defined?(Window_NameInput)
     @tick += 1
     apply_aspect if (@tick % 30) == 1
-    check_progress if (@tick % 60) == 1
+    # check_progress disabled for Red Hood's Woods
   rescue StandardError
   end
 end

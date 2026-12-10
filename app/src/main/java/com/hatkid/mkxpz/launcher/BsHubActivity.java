@@ -29,18 +29,18 @@ import com.hatkid.mkxpz.ui.BsPrefs;
 import java.util.List;
 
 /**
- * Material Design 3 launcher hub for Black Souls (RU / EN) with 120Hz support and Telegram link.
+ * Material Design 3 launcher hub for Red Hood's Woods (RU / EN) with 120Hz support and Telegram link.
  */
 public class BsHubActivity extends Activity
 {
-    private static final int BG_SURFACE     = 0xFF121110;
-    private static final int BG_CARD        = 0xFF1D1C1A;
-    private static final int BG_TONAL       = 0xFF2A2825;
-    private static final int STROKE_SUBTLE  = 0xFF33302C;
-    private static final int MILK_PRIMARY   = 0xFFDDD8CE;
-    private static final int ON_MILK        = 0xFF141414;
-    private static final int TEXT_PRIMARY   = 0xFFEAE5DC;
-    private static final int TEXT_SECONDARY = 0xFF9E988E;
+    private static final int BG_SURFACE     = 0xFF0E090A;
+    private static final int BG_CARD        = 0xFF1A1013;
+    private static final int BG_TONAL       = 0xFF2B161B;
+    private static final int STROKE_SUBTLE  = 0xFF4A2029;
+    private static final int MILK_PRIMARY   = 0xFFC22942;
+    private static final int ON_MILK        = 0xFFFAF2F3;
+    private static final int TEXT_PRIMARY   = 0xFFF3E9EB;
+    private static final int TEXT_SECONDARY = 0xFFA88E93;
     private static final int TOTAL_ACH      = 65;
     private static final String TG_URL      = "https://t.me/gpvkr";
 
@@ -77,7 +77,7 @@ public class BsHubActivity extends Activity
 
     private boolean hasBundledGameAsset()
     {
-        try (java.io.InputStream in = getAssets().open("bs_game.zip")) {
+        try (java.io.InputStream in = getAssets().open("rhw_game.zip")) {
             return true;
         } catch (Exception e) {
             return false;
@@ -86,8 +86,8 @@ public class BsHubActivity extends Activity
 
     private boolean needsBundledExtract()
     {
-        java.io.File dir = new java.io.File(com.hatkid.mkxpz.AppPaths.games(this), "BlackSouls");
-        if (new java.io.File(dir, ".bs_ready_v102").isFile() && new java.io.File(dir, "Game.ini").isFile())
+        java.io.File dir = new java.io.File(com.hatkid.mkxpz.AppPaths.games(this), "RedHoodsWoods");
+        if (new java.io.File(dir, ".rhw_ready_v100").isFile() && new java.io.File(dir, "Game.ini").isFile())
             return false;
         return hasBundledGameAsset();
     }
@@ -108,7 +108,7 @@ public class BsHubActivity extends Activity
         box.setPadding(dp(22), dp(20), dp(22), dp(20));
         box.setBackground(surfaceDrawable(BG_CARD, STROKE_SUBTLE, 24, false));
 
-        TextView title = label(en ? "Installing Black Souls" : "Распаковка Black Souls", 18, MILK_PRIMARY, true);
+        TextView title = label(en ? "Installing Red Hood's Woods" : "Распаковка Red Hood's Woods", 18, MILK_PRIMARY, true);
         TextView sub = label(en ? "Preparing game files, please wait..." : "Подготовка файлов игры, подождите...", 13, TEXT_SECONDARY, false);
         LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         slp.topMargin = dp(6);
@@ -141,18 +141,18 @@ public class BsHubActivity extends Activity
             String err = null;
             try {
                 long total = -1L;
-                try (android.content.res.AssetFileDescriptor afd = getAssets().openFd("bs_game.zip")) {
+                try (android.content.res.AssetFileDescriptor afd = getAssets().openFd("rhw_game.zip")) {
                     total = afd.getLength();
                 } catch (Exception ignored) {}
 
-                java.io.File dest = new java.io.File(com.hatkid.mkxpz.AppPaths.games(this), "BlackSouls");
+                java.io.File dest = new java.io.File(com.hatkid.mkxpz.AppPaths.games(this), "RedHoodsWoods");
                 dest.mkdirs();
                 String canonDest = dest.getCanonicalPath() + java.io.File.separator;
                 final long fTotal = total;
                 final long[] readBytes = {0L};
                 final int[] lastPct = {-1};
 
-                java.io.InputStream raw = getAssets().open("bs_game.zip");
+                java.io.InputStream raw = getAssets().open("rhw_game.zip");
                 java.io.InputStream counted = new java.io.FilterInputStream(raw) {
                     @Override public int read(byte[] b, int off, int len) throws java.io.IOException {
                         int n = super.read(b, off, len);
@@ -189,7 +189,7 @@ public class BsHubActivity extends Activity
                         zis.closeEntry();
                     }
                 }
-                new java.io.FileOutputStream(new java.io.File(dest, ".bs_ready_v102")).close();
+                new java.io.FileOutputStream(new java.io.File(dest, ".rhw_ready_v100")).close();
             } catch (Exception e) {
                 err = e.getMessage();
             }
@@ -241,8 +241,8 @@ public class BsHubActivity extends Activity
             this,
             en ? "Launch Mode" : "Режим запуска",
             en
-                ? "How do you want to start Black Souls?\n\n• With Launcher — opens this hub with settings and achievements first.\n• Direct to Game — skips the launcher; all settings are available in the top in-game menu.\n\nYou can change this anytime in the menu."
-                : "Как запускать Black Souls?\n\n• С лаунчером — сначала открывается этот хаб с настройками и достижениями.\n• Сразу в игру — запуск без лаунчера, все настройки перенесены в верхнее меню внутри игры.\n\nРежим можно сменить в любой момент.",
+                ? "How do you want to start Red Hood's Woods?\n\n• With Launcher — opens this hub with settings and saves first.\n• Direct to Game — skips the launcher; all settings are available in the top in-game menu.\n\nYou can change this anytime in the menu."
+                : "Как запускать Red Hood's Woods?\n\n• С лаунчером — сначала открывается этот хаб с настройками и сохранениями.\n• Сразу в игру — запуск без лаунчера, все настройки перенесены в верхнее меню внутри игры.\n\nРежим можно сменить в любой момент.",
             en ? "With Launcher" : "С лаунчером",
             en ? "Direct to Game" : "Сразу в игру",
             () -> {
@@ -369,7 +369,7 @@ public class BsHubActivity extends Activity
         tagLp.bottomMargin = dp(14);
         hero.addView(tag, tagLp);
 
-        TextView title = label("BLACK SOULS", 30, MILK_PRIMARY, true);
+        TextView title = label("RED HOOD'S WOODS", 30, MILK_PRIMARY, true);
         if (Build.VERSION.SDK_INT >= 21) title.setLetterSpacing(0.06f);
         hero.addView(title);
 
@@ -462,7 +462,7 @@ public class BsHubActivity extends Activity
 
         mLangBadge = addSettingRow(settings,
             en ? "Language" : "Язык интерфейса",
-            en ? "Hub, in-game menu, buttons and achievements" : "Хаб, верхнее меню, кнопки и достижения",
+            en ? "Hub, in-game menu and buttons" : "Хаб, верхнее меню и кнопки",
             () -> {
                 BsPrefs.setEn(this, !BsPrefs.isEn(this));
                 root.postDelayed(() -> {
@@ -473,48 +473,6 @@ public class BsHubActivity extends Activity
 
         root.addView(settings, setLp);
 
-        // 3. Achievements Card
-        LinearLayout ach = card(24);
-        ach.setBackground(surfaceDrawable(BG_CARD, STROKE_SUBTLE, 24, true));
-        ach.setClickable(true);
-        attachPressAnim(ach);
-        ach.setOnClickListener(v -> showAchievementsInfo());
-        LinearLayout.LayoutParams achLp = new LinearLayout.LayoutParams(
-            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        achLp.bottomMargin = dp(14);
-
-        LinearLayout achHeader = new LinearLayout(this);
-        achHeader.setOrientation(LinearLayout.HORIZONTAL);
-        achHeader.setGravity(Gravity.CENTER_VERTICAL);
-
-        TextView achTitle = label(en ? "ACHIEVEMENTS" : "ДОСТИЖЕНИЯ", 11, TEXT_SECONDARY, true);
-        if (Build.VERSION.SDK_INT >= 21) achTitle.setLetterSpacing(0.08f);
-        achHeader.addView(achTitle, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-
-        mAchCountBadge = label("0 / 65", 12, MILK_PRIMARY, true);
-        mAchCountBadge.setBackground(surfaceDrawable(BG_TONAL, STROKE_SUBTLE, 100, false));
-        mAchCountBadge.setPadding(dp(12), dp(4), dp(12), dp(4));
-        achHeader.addView(mAchCountBadge);
-        ach.addView(achHeader);
-
-        FrameLayout track = new FrameLayout(this);
-        track.setBackground(surfaceDrawable(BG_TONAL, 0, 100, false));
-        mAchProgressTrack = track;
-        mAchProgressFill = new View(this);
-        mAchProgressFill.setBackground(surfaceDrawable(MILK_PRIMARY, 0, 100, false));
-        track.addView(mAchProgressFill, new FrameLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT));
-
-        LinearLayout.LayoutParams trackLp = new LinearLayout.LayoutParams(
-            ViewGroup.LayoutParams.MATCH_PARENT, dp(8));
-        trackLp.topMargin = dp(14);
-        trackLp.bottomMargin = dp(8);
-        ach.addView(track, trackLp);
-
-        ach.addView(label(
-            en ? "Offline progress • Tap to view list" : "Офлайн-прогресс • Нажми, чтобы открыть список",
-            12, TEXT_SECONDARY, false));
-        root.addView(ach, achLp);
-
         // 4. Bottom Tonal Actions Row
         LinearLayout row = new LinearLayout(this);
         row.setOrientation(LinearLayout.HORIZONTAL);
@@ -522,15 +480,8 @@ public class BsHubActivity extends Activity
             ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         rowLp.bottomMargin = dp(10);
 
-        TextView btnAch = makeTonalButton(en ? "Achievements" : "Достижения", v -> showAchievementsInfo());
-        LinearLayout.LayoutParams b1 = new LinearLayout.LayoutParams(0, dp(48), 1f);
-        b1.rightMargin = dp(6);
-        row.addView(btnAch, b1);
-
         TextView btnAbout = makeTonalButton(en ? "About Port" : "О порте", v -> showAboutDialog());
-        LinearLayout.LayoutParams b2 = new LinearLayout.LayoutParams(0, dp(48), 1f);
-        b2.leftMargin = dp(6);
-        row.addView(btnAbout, b2);
+        row.addView(btnAbout, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(48)));
         root.addView(row, rowLp);
 
         // 5. Telegram Channel Button
@@ -638,17 +589,6 @@ public class BsHubActivity extends Activity
             mGameLangBadge.setText(isGameEn() ? "EN" : "RU");
         }
 
-        int unlocked = BsDialogs.countUnlocked(this);
-        mAchCountBadge.setText(unlocked + " / " + TOTAL_ACH);
-        final int u = unlocked;
-        mAchProgressTrack.post(() -> {
-            int w = mAchProgressTrack.getWidth();
-            if (w > 0) {
-                ViewGroup.LayoutParams lp = mAchProgressFill.getLayoutParams();
-                lp.width = (int) (w * Math.min(1f, u / (float) TOTAL_ACH));
-                mAchProgressFill.setLayoutParams(lp);
-            }
-        });
     }
 
     private void launchGame()
@@ -686,10 +626,10 @@ public class BsHubActivity extends Activity
         boolean en = BsPrefs.isEn(this);
         BsDialogs.showConfirm(
             this,
-            "Black Souls — Android Port",
+            "Red Hood's Woods — Android Port",
             en
-                ? "Developed by Gerceg (admin of Telegram channel «Геймпад в кармане»)\n\nEngine base: mkxp-z\n\n• Top dark Material 3 menu\n• Movable joystick & 4-way D-pad\n• Balanced 16:10 / Original 4:3 screen\n• 65 official Steam achievements"
-                : "Разработал Gerceg (админ телеграм-канала «Геймпад в кармане»)\n\nОснова: движок mkxp-z\n\n• Верхнее тёмное Material 3 меню\n• Подвижный стик и раздельная крестовина\n• Экран 16:10 (Умеренный) и 4:3 (Оригинал)\n• 65 оригинальных достижений из Steam",
+                ? "Developed by Gerceg (admin of Telegram channel «Геймпад в кармане»)\n\nEngine base: mkxp-z\n\n• Top dark Material 3 menu\n• Movable joystick & 4-way D-pad\n• Balanced 16:10 / Original 4:3 screen\n• RU / EN language switcher\n• Saves & logs export"
+                : "Разработал Gerceg (админ телеграм-канала «Геймпад в кармане»)\n\nОснова: движок mkxp-z\n\n• Верхнее тёмное Material 3 меню\n• Подвижный стик и раздельная крестовина\n• Экран 16:10 (Умеренный) и 4:3 (Оригинал)\n• Переключение языка игры (RU / EN)\n• Импорт/экспорт сохранений и логов",
             en ? "Close" : "Закрыть",
             "Telegram",
             this::openTelegram
@@ -709,7 +649,7 @@ public class BsHubActivity extends Activity
     private void applyGameLanguage(boolean wantEn)
     {
         boolean enUi = BsPrefs.isEn(this);
-        java.io.File gameDir = new java.io.File(com.hatkid.mkxpz.AppPaths.games(this), "BlackSouls");
+        java.io.File gameDir = new java.io.File(com.hatkid.mkxpz.AppPaths.games(this), "RedHoodsWoods");
         java.io.File activeData = new java.io.File(gameDir, "Data");
         java.io.File ruDir = new java.io.File(gameDir, "Data_ru");
         java.io.File enDir = new java.io.File(gameDir, "Data_en");
@@ -739,7 +679,7 @@ public class BsHubActivity extends Activity
         outDir.mkdirs();
         String canon = outDir.getCanonicalPath() + java.io.File.separator;
         byte[] buf = new byte[65536];
-        try (java.util.zip.ZipInputStream zis = new java.util.zip.ZipInputStream(new java.io.BufferedInputStream(getAssets().open("bs_game.zip"), 65536))) {
+        try (java.util.zip.ZipInputStream zis = new java.util.zip.ZipInputStream(new java.io.BufferedInputStream(getAssets().open("rhw_game.zip"), 65536))) {
             java.util.zip.ZipEntry ze;
             while ((ze = zis.getNextEntry()) != null) {
                 String n = ze.getName();
@@ -808,7 +748,7 @@ public class BsHubActivity extends Activity
     private java.util.List<java.io.File> listSaveFiles()
     {
         java.util.List<java.io.File> res = new java.util.ArrayList<>();
-        java.io.File gameDir = new java.io.File(com.hatkid.mkxpz.AppPaths.games(this), "BlackSouls");
+        java.io.File gameDir = new java.io.File(com.hatkid.mkxpz.AppPaths.games(this), "RedHoodsWoods");
         java.io.File[] list = gameDir.listFiles();
         if (list != null) {
             for (java.io.File f : list) {
@@ -833,14 +773,14 @@ public class BsHubActivity extends Activity
         card.setPadding(pad, pad, pad, (int) (14 * d));
 
         GradientDrawable bg = new GradientDrawable();
-        bg.setColor(0xFF141414);
+        bg.setColor(0xFF160D10);
         bg.setCornerRadius(24 * d);
-        bg.setStroke((int) Math.max(1, d), 0xFF2A2A2A);
+        bg.setStroke((int) Math.max(1, d), 0xFF4A2029);
         card.setBackground(bg);
 
         TextView tvTitle = new TextView(this);
         tvTitle.setText(title);
-        tvTitle.setTextColor(0xFFF2F2F2);
+        tvTitle.setTextColor(0xFFF3E9EB);
         tvTitle.setTextSize(18f);
         tvTitle.setTypeface(Typeface.DEFAULT_BOLD);
         card.addView(tvTitle);
@@ -848,7 +788,7 @@ public class BsHubActivity extends Activity
         if (subtitle != null && !subtitle.isEmpty()) {
             TextView tvSub = new TextView(this);
             tvSub.setText(subtitle);
-            tvSub.setTextColor(0xFF8E8E93);
+            tvSub.setTextColor(0xFFA88E93);
             tvSub.setTextSize(13f);
             LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -871,7 +811,7 @@ public class BsHubActivity extends Activity
 
         TextView btnCancel = new TextView(this);
         btnCancel.setText(en ? "Cancel" : "Отмена");
-        btnCancel.setTextColor(0xFF8E8E93);
+        btnCancel.setTextColor(0xFFA88E93);
         btnCancel.setTextSize(14f);
         btnCancel.setGravity(Gravity.CENTER);
         btnCancel.setPadding(0, (int) (10 * d), 0, (int) (6 * d));
@@ -895,7 +835,7 @@ public class BsHubActivity extends Activity
         boolean en = BsPrefs.isEn(this);
         showStyledMenuDialog(
             en ? "Saves" : "Сохранения",
-            en ? "Manage your Black Souls save files" : "Управление файлами сохранений Black Souls",
+            en ? "Manage your Red Hood's Woods save files" : "Управление файлами сохранений Red Hood's Woods",
             new String[]{
                 en ? "Import saves (.rvdata2)" : "Импорт сохранений (.rvdata2)",
                 en ? "Export to folder (.zip)" : "Экспорт в папку (.zip)",
@@ -911,7 +851,7 @@ public class BsHubActivity extends Activity
                     Intent i = new Intent(Intent.ACTION_CREATE_DOCUMENT);
                     i.addCategory(Intent.CATEGORY_OPENABLE);
                     i.setType("application/zip");
-                    i.putExtra(Intent.EXTRA_TITLE, "BlackSouls_saves.zip");
+                    i.putExtra(Intent.EXTRA_TITLE, "RedHoodsWoods_saves.zip");
                     startActivityForResult(i, REQ_EXPORT_SAVES);
                 },
                 () -> {
@@ -940,7 +880,7 @@ public class BsHubActivity extends Activity
                     Intent i = new Intent(Intent.ACTION_CREATE_DOCUMENT);
                     i.addCategory(Intent.CATEGORY_OPENABLE);
                     i.setType("text/plain");
-                    i.putExtra(Intent.EXTRA_TITLE, "BlackSouls_logs.txt");
+                    i.putExtra(Intent.EXTRA_TITLE, "RedHoodsWoods_logs.txt");
                     startActivityForResult(i, REQ_EXPORT_LOGS);
                 },
                 this::shareLogsFile
@@ -971,11 +911,11 @@ public class BsHubActivity extends Activity
         try {
             java.io.File dir = new java.io.File(getCacheDir(), "bs_export");
             dir.mkdirs();
-            java.io.File outF = new java.io.File(dir, "BlackSouls_saves.zip");
+            java.io.File outF = new java.io.File(dir, "RedHoodsWoods_saves.zip");
             try (java.io.OutputStream os = new java.io.FileOutputStream(outF)) {
                 writeSavesZip(os);
             }
-            launchShareIntent("BlackSouls_saves.zip", "application/zip");
+            launchShareIntent("RedHoodsWoods_saves.zip", "application/zip");
         } catch (Exception e) {
             Toast.makeText(this, (en ? "Export error: " : "Ошибка экспорта: ") + e.getMessage(), Toast.LENGTH_LONG).show();
         }
@@ -984,7 +924,7 @@ public class BsHubActivity extends Activity
     private String collectLogsText()
     {
         StringBuilder sb = new StringBuilder();
-        sb.append("=== Black Souls Android Diagnostic Log ===\n");
+        sb.append("=== Red Hood's Woods Android Diagnostic Log ===\n");
         sb.append("Device: ").append(Build.MANUFACTURER).append(" ").append(Build.MODEL).append("\n");
         sb.append("Android: ").append(Build.VERSION.RELEASE).append(" (API ").append(Build.VERSION.SDK_INT).append(")\n");
         try {
@@ -993,7 +933,7 @@ public class BsHubActivity extends Activity
         } catch (Exception ignored) {}
         sb.append("Game language: ").append(isGameEn() ? "EN" : "RU").append("\n");
 
-        java.io.File gameDir = new java.io.File(com.hatkid.mkxpz.AppPaths.games(this), "BlackSouls");
+        java.io.File gameDir = new java.io.File(com.hatkid.mkxpz.AppPaths.games(this), "RedHoodsWoods");
         sb.append("Game dir: ").append(gameDir.getAbsolutePath()).append(" (exists=").append(gameDir.isDirectory()).append(")\n");
         sb.append("Data/Actors.rvdata2: ").append(new java.io.File(gameDir, "Data/Actors.rvdata2").isFile()).append("\n");
         sb.append("Saves count: ").append(listSaveFiles().size()).append("\n\n");
@@ -1031,11 +971,11 @@ public class BsHubActivity extends Activity
         try {
             java.io.File dir = new java.io.File(getCacheDir(), "bs_export");
             dir.mkdirs();
-            java.io.File outF = new java.io.File(dir, "BlackSouls_logs.txt");
+            java.io.File outF = new java.io.File(dir, "RedHoodsWoods_logs.txt");
             try (java.io.OutputStream os = new java.io.FileOutputStream(outF)) {
                 os.write(collectLogsText().getBytes(java.nio.charset.StandardCharsets.UTF_8));
             }
-            launchShareIntent("BlackSouls_logs.txt", "text/plain");
+            launchShareIntent("RedHoodsWoods_logs.txt", "text/plain");
         } catch (Exception e) {
             Toast.makeText(this, (en ? "Export error: " : "Ошибка экспорта: ") + e.getMessage(), Toast.LENGTH_LONG).show();
         }
@@ -1085,7 +1025,7 @@ public class BsHubActivity extends Activity
         } else if (data.getData() != null) {
             uris.add(data.getData());
         }
-        java.io.File gameDir = new java.io.File(com.hatkid.mkxpz.AppPaths.games(this), "BlackSouls");
+        java.io.File gameDir = new java.io.File(com.hatkid.mkxpz.AppPaths.games(this), "RedHoodsWoods");
         gameDir.mkdirs();
         int copied = 0;
         for (android.net.Uri u : uris) {

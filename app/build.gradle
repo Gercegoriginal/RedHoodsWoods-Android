@@ -17,12 +17,12 @@ android {
     ndkVersion = '25.2.9519653'
 
     defaultConfig {
-        applicationId = 'com.gerceg.blacksouls'
+        applicationId = 'com.gerceg.redhoodswoods'
         // Android 4.4 KitKat (32-bit ABIs). 64-bit ABIs need Android 5.0+.
         minSdk = 19
         targetSdk = 36
-        versionCode = 3
-        versionName = '1.0.2'
+        versionCode = 1
+        versionName = '1.0.0'
 
         externalNativeBuild {
             ndkBuild {
@@ -96,7 +96,7 @@ android {
 }
 
 base {
-    archivesName = "BlackSouls-${android.defaultConfig.versionName}"
+    archivesName = "RedHoodsWoods-${android.defaultConfig.versionName}"
 }
 
 dependencies {

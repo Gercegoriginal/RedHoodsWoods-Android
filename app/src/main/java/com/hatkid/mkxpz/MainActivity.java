@@ -464,7 +464,6 @@ public class MainActivity extends SDLActivity
             ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         if (mLayout != null) mLayout.setBackgroundColor(0xFF000000);
         rebuildDrawer();
-        startAchievementWatcher();
     }
 
     /** View id of the ☰ button, so other overlay buttons can sit next to it. */
@@ -499,14 +498,11 @@ public class MainActivity extends SDLActivity
         boolean ruBtns = com.hatkid.mkxpz.ui.BsPrefs.isRuButtons(this);
 
         mDrawer.clearItems();
-        mDrawer.addHeader("Black Souls", en ? "Android Port by Gerceg" : "Порт разработал: Gerceg");
+        mDrawer.addHeader("Red Hood's Woods", en ? "Android Port by Gerceg" : "Порт разработал: Gerceg");
 
         // Раздел 1: Игра
         mDrawer.addSection(en ? "Game" : "Игра");
         mDrawer.addItem(R.drawable.ic_play, en ? "Resume" : "Продолжить игру", () -> {});
-        int achCount = countUnlockedAchievements();
-        mDrawer.addItem(R.drawable.ic_info,
-            (en ? "Achievements (" : "Достижения (") + achCount + " / 65)", this::showAchievementsDialog);
 
         // Раздел 2: Управление (переключатели НЕ закрывают меню)
         mDrawer.addSection(en ? "Controls" : "Управление");
@@ -588,10 +584,10 @@ public class MainActivity extends SDLActivity
         mDrawer.addItem(R.drawable.ic_info, en ? "About Port" : "О порте / Telegram", () -> {
             com.hatkid.mkxpz.ui.BsDialogs.showConfirm(
                 this,
-                "Black Souls — Android Port",
+                "Red Hood's Woods — Android Port",
                 en
-                    ? "Developed by Gerceg (admin of Telegram channel «Геймпад в кармане»)\n\nEngine base: mkxp-z\n• 3 control modes including Author Touch\n• Live 16:10 / 4:3 screen switch\n• 65 official Steam achievements"
-                    : "Разработал Gerceg (админ телеграм-канала «Геймпад в кармане»)\n\nОснова: движок mkxp-z\n• 3 режима управления, включая Авторский тач\n• Переключение 16:10 и 4:3 на лету\n• 65 оригинальных достижений из Steam",
+                    ? "Developed by Gerceg (admin of Telegram channel «Геймпад в кармане»)\n\nEngine base: mkxp-z\n• 3 control modes including Author Touch\n• Live 16:10 / 4:3 screen switch\n• RU / EN switcher & save export"
+                    : "Разработал Gerceg (админ телеграм-канала «Геймпад в кармане»)\n\nОснова: движок mkxp-z\n• 3 режима управления, включая Авторский тач\n• Переключение 16:10 и 4:3 на лету\n• Переключение RU / EN и экспорт сохранений",
                 en ? "Close" : "Закрыть",
                 "Telegram",
                 () -> {
