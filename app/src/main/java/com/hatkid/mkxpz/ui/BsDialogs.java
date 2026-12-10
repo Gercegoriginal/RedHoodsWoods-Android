@@ -135,7 +135,7 @@ public final class BsDialogs
         bg.setCornerRadius(dp(ctx, radiusDp));
         if (stroke != 0) bg.setStroke(Math.max(1, dp(ctx, 1)), stroke);
         if (ripple && Build.VERSION.SDK_INT >= 21) {
-            int rc = (fill == MILK_PRIMARY) ? 0x33141414 : 0x26DDD8CE;
+            int rc = (fill == MILK_PRIMARY) ? 0x33141414 : 0x26C22942;
             return new RippleDrawable(ColorStateList.valueOf(rc), bg, null);
         }
         return bg;

@@ -91,6 +91,10 @@ public class TouchOverlay extends FrameLayout
     private float authorTapDownX, authorTapDownY;
     private boolean authorTapMoved = false;
     private float tapFxX, tapFxY, tapFxAlpha = 0f;
+    private int authorActPtr = -1;
+    private float authorActDownX, authorActDownY;
+    private boolean authorActSwiped = false, authorActSkipHeld = false;
+    private Runnable authorActHoldRunnable;
     private Runnable pendingMouseUp;
     private int mousePointer = -1;
     private boolean mouseRight;
@@ -225,12 +229,12 @@ public class TouchOverlay extends FrameLayout
         float a = editing ? Math.max(0.35f, c.opacity / 100f) : globalOpacity * c.opacity / 100f;
         boolean on = c.pressed || c.latched;
         int alpha = (int) (255 * Math.min(1f, a * (on ? 1.8f : 1f)));
-        fill.setColor(on ? 0xFFDDD8CE : 0xFF141414);
+        fill.setColor(on ? 0xE6C22942 : 0xCC160D10);
         fill.setAlpha(on ? Math.min(255, alpha + 40) : alpha);
-        stroke.setColor(c == selected ? 0xFFF5C542 : 0xFFDDD8CE);
+        stroke.setColor(c == selected ? 0xFFF5C542 : 0xFF8C3B4A);
         stroke.setAlpha(c == selected ? 255 : Math.min(255, alpha + 45));
         stroke.setStrokeWidth(Ui.dp(ctx, c == selected ? 3 : 1.5f));
-        textP.setColor(on ? 0xFF141414 : 0xFFDDD8CE);
+        textP.setColor(on ? 0xFFFAF2F3 : 0xFFF3E9EB);
         textP.setAlpha(Math.min(255, alpha + 80));
 
         if (TouchControl.DPAD.equals(c.type)) {
@@ -243,7 +247,7 @@ public class TouchOverlay extends FrameLayout
                 float knobR = baseR * 0.42f;
                 float kx = cx + (stickActive ? stickDx : 0f);
                 float ky = cy + (stickActive ? stickDy : 0f);
-                fill.setColor(0xFFDDD8CE);
+                fill.setColor(0xFFC22942);
                 fill.setAlpha(Math.min(255, Math.max(110, alpha + (stickActive ? 90 : 30))));
                 cv.drawCircle(kx, ky, knobR, fill);
                 stroke.setColor(0xFF141414);
@@ -296,13 +300,13 @@ public class TouchOverlay extends FrameLayout
                              String arrow, float ax, float ay, boolean pressed, int alpha, boolean isSel)
     {
         rect.set(l, t, rr, b);
-        fill.setColor(pressed ? 0xFFDDD8CE : 0xFF141414);
+        fill.setColor(pressed ? 0xE6C22942 : 0xCC160D10);
         fill.setAlpha(pressed ? Math.min(255, alpha + 90) : alpha);
-        stroke.setColor(isSel ? 0xFFF5C542 : 0xFFDDD8CE);
+        stroke.setColor(isSel ? 0xFFF5C542 : 0xFF8C3B4A);
         stroke.setAlpha(isSel ? 255 : Math.min(255, alpha + 45));
         cv.drawRoundRect(rect, corner, corner, fill);
         cv.drawRoundRect(rect, corner, corner, stroke);
-        textP.setColor(pressed ? 0xFF141414 : 0xFFDDD8CE);
+        textP.setColor(pressed ? 0xFFFAF2F3 : 0xFFF3E9EB);
         textP.setAlpha(Math.min(255, alpha + 80));
         cv.drawText(arrow, ax, ay, textP);
     }
@@ -420,46 +424,97 @@ public class TouchOverlay extends FrameLayout
             SDLActivity.onNativeMouse(mouseRight ? 2 : 1, MotionEvent.ACTION_UP, 0, 0, false);
             mousePointer = -1;
         }
-        if (authorMenuPtr >= 0 || authorMenuPressed) { authorMenuPtr = -1; authorMenuPressed = false; keyUp(KeyEvent.KEYCODE_X); }
+        if (authorMenuPtr >= 0 || authorMenuPressed) { authorMenuPtr = -1; authorMenuPressed = false; keyUp(KeyEvent.KEYCODE_ESCAPE); }
+        if (authorActHoldRunnable != null) { handler.removeCallbacks(authorActHoldRunnable); authorActHoldRunnable = null; }
+        if (authorActSkipHeld) { authorActSkipHeld = false; keyUp(KeyEvent.KEYCODE_CTRL_LEFT); }
+        authorActPtr = -1; authorActSwiped = false;
         if (authorStickShowRunnable != null) { handler.removeCallbacks(authorStickShowRunnable); authorStickShowRunnable = null; }
         releaseAuthorStick();
         authorTapPtr = -1;
         if (pendingMouseUp != null) { handler.removeCallbacks(pendingMouseUp); pendingMouseUp.run(); }
     }
+    private float authorActRadius() { return Ui.dp(ctx, 31) * globalScale; }
+    private float authorActCx() { return getWidth() - Ui.dp(ctx, 54) * globalScale; }
+    private float authorActCy() { return getHeight() - Ui.dp(ctx, 54) * globalScale; }
+
     private void drawAuthorOverlay(Canvas cv)
     {
-        ensureAuthorBitmaps();
-        int baseAlpha = Math.max(140, Math.min(255, (int) (255 * Math.max(0.55f, globalOpacity * 1.5f))));
+        boolean en = com.hatkid.mkxpz.ui.BsPrefs.isEn(ctx);
+        int baseAlpha = Math.max(150, Math.min(255, (int) (255 * Math.max(0.6f, globalOpacity * 1.55f))));
         float mr = authorMenuRadius(), mcx = authorMenuCx(), mcy = authorMenuCy();
-        Bitmap mb = authorMenuPressed ? bmpMenuPressed : bmpMenu;
-        bmpPaint.setAlpha(authorMenuPressed ? 255 : baseAlpha);
-        rect.set(mcx - mr, mcy - mr, mcx + mr, mcy + mr);
-        if (mb != null) cv.drawBitmap(mb, null, rect, bmpPaint);
-        else { fill.setColor(authorMenuPressed ? 0xFFDDD8CE : 0xCC141414); cv.drawCircle(mcx, mcy, mr, fill); }
+        fill.setColor(authorMenuPressed ? 0xFFC22942 : 0xCC160D10);
+        fill.setAlpha(authorMenuPressed ? 245 : baseAlpha);
+        cv.drawCircle(mcx, mcy, mr, fill);
+        stroke.setColor(authorMenuPressed ? 0xFFFAF2F3 : 0xFF8C3B4A);
+        stroke.setStrokeWidth(Ui.dp(ctx, 1.6f));
+        stroke.setAlpha(230);
+        cv.drawCircle(mcx, mcy, mr, stroke);
+        textP.setTextSize(Ui.dp(ctx, 11) * globalScale);
+        textP.setColor(0xFFF3E9EB);
+        textP.setAlpha(240);
+        cv.drawText("ESC", mcx, mcy + textP.getTextSize() * 0.35f, textP);
+
+        float ar = authorActRadius(), acx = authorActCx(), acy = authorActCy();
+        boolean actDown = (authorActPtr >= 0);
+        if (authorActSkipHeld || authorActSwiped) {
+            fill.setColor(0x55C22942);
+            cv.drawCircle(acx, acy, ar * 1.28f, fill);
+        }
+        fill.setColor(actDown ? 0xE6C22942 : 0xCC160D10);
+        fill.setAlpha(actDown ? 245 : baseAlpha);
+        cv.drawCircle(acx, acy, ar, fill);
+        stroke.setColor(authorActSkipHeld ? 0xFFFAF2F3 : (actDown ? 0xFFF3E9EB : 0xFFC22942));
+        stroke.setStrokeWidth(Ui.dp(ctx, 2.0f));
+        stroke.setAlpha(240);
+        cv.drawCircle(acx, acy, ar, stroke);
+        stroke.setStrokeWidth(Ui.dp(ctx, 1.0f));
+        stroke.setAlpha(120);
+        cv.drawCircle(acx, acy, ar * 0.78f, stroke);
+
+        String glyph = authorActSkipHeld ? "⏩" : (authorActSwiped ? "↩" : "✦");
+        textP.setTextSize(Ui.dp(ctx, 16) * globalScale);
+        textP.setColor(0xFFFAF2F3);
+        textP.setAlpha(245);
+        cv.drawText(glyph, acx, acy + textP.getTextSize() * 0.34f, textP);
+
+        textP.setTextSize(Ui.dp(ctx, 9.5f) * globalScale);
+        textP.setColor(0xFFA88E93);
+        textP.setAlpha(Math.min(220, baseAlpha));
+        String hint = authorActSkipHeld ? (en ? "SKIP" : "ПРОПУСК")
+            : (authorActSwiped ? (en ? "BACK" : "НАЗАД") : (en ? "ACT • ↩" : "ДЕЙСТ • ↩"));
+        cv.drawText(hint, acx, acy + ar + Ui.dp(ctx, 12) * globalScale, textP);
 
         if (authorStickVisible) {
-            float sr = Ui.dp(ctx, 64) * globalScale, kr = sr * 0.44f;
-            Bitmap ring = authorSprintHeld ? bmpStickRingRun : bmpStickRing;
-            bmpPaint.setAlpha(Math.min(255, baseAlpha + 35));
-            rect.set(authorStickOriginX - sr, authorStickOriginY - sr, authorStickOriginX + sr, authorStickOriginY + sr);
-            if (ring != null) cv.drawBitmap(ring, null, rect, bmpPaint);
+            float sr = Ui.dp(ctx, 64) * globalScale, kr = sr * 0.40f;
+            fill.setColor(0x99120A0C);
+            cv.drawCircle(authorStickOriginX, authorStickOriginY, sr, fill);
+            stroke.setColor(0xFF6E2B37);
+            stroke.setStrokeWidth(Ui.dp(ctx, 1.2f));
+            stroke.setAlpha(170);
+            cv.drawCircle(authorStickOriginX, authorStickOriginY, sr * 0.65f, stroke);
+            stroke.setColor(authorSprintHeld ? 0xFFC22942 : 0xFF8C3B4A);
+            stroke.setStrokeWidth(Ui.dp(ctx, authorSprintHeld ? 2.6f : 1.6f));
+            stroke.setAlpha(235);
+            cv.drawCircle(authorStickOriginX, authorStickOriginY, sr, stroke);
             float kx = authorStickOriginX + authorStickDx, ky = authorStickOriginY + authorStickDy;
-            bmpPaint.setAlpha(245);
-            rect.set(kx - kr, ky - kr, kx + kr, ky + kr);
-            if (bmpStickKnob != null) cv.drawBitmap(bmpStickKnob, null, rect, bmpPaint);
+            fill.setColor(authorSprintHeld ? 0xFFC22942 : 0xFFE8B4BC);
+            fill.setAlpha(235);
+            cv.drawCircle(kx, ky, kr, fill);
+            stroke.setColor(0xFFFAF2F3);
+            stroke.setStrokeWidth(Ui.dp(ctx, 1.5f));
+            cv.drawCircle(kx, ky, kr, stroke);
             if (authorSprintHeld) {
                 textP.setTextSize(Ui.dp(ctx, 11));
-                textP.setColor(0xFFE85C56);
-                textP.setAlpha(240);
-                cv.drawText(com.hatkid.mkxpz.ui.BsPrefs.isEn(ctx) ? "RUN" : "БЕГ",
-                    authorStickOriginX, authorStickOriginY - sr - Ui.dp(ctx, 6), textP);
+                textP.setColor(0xFFF3E9EB);
+                textP.setAlpha(245);
+                cv.drawText(en ? "RUN" : "БЕГ", authorStickOriginX, authorStickOriginY - sr - Ui.dp(ctx, 7), textP);
             }
         }
         if (tapFxAlpha > 0.02f) {
-            float tr = Ui.dp(ctx, 12) + (1f - tapFxAlpha) * Ui.dp(ctx, 18);
-            stroke.setColor(0xFFDDD8CE);
-            stroke.setAlpha((int) (tapFxAlpha * 170));
-            stroke.setStrokeWidth(Ui.dp(ctx, 1.8f));
+            float tr = Ui.dp(ctx, 12) + (1f - tapFxAlpha) * Ui.dp(ctx, 20);
+            stroke.setColor(0xFFC22942);
+            stroke.setAlpha((int) (tapFxAlpha * 200));
+            stroke.setStrokeWidth(Ui.dp(ctx, 2.0f));
             cv.drawCircle(tapFxX, tapFxY, tr, stroke);
             tapFxAlpha *= 0.80f;
             postInvalidateOnAnimation();
@@ -467,7 +522,6 @@ public class TouchOverlay extends FrameLayout
     }
 
     private long lastTapSeq = 0L;
-
     private void sendAuthorTap(float x, float y)
     {
         tapFxX = x; tapFxY = y; tapFxAlpha = 1f;
@@ -480,10 +534,14 @@ public class TouchOverlay extends FrameLayout
 
     private void updateAuthorStick(float dx, float dy)
     {
-        float maxR = Ui.dp(ctx, 42) * globalScale, dist = (float) Math.hypot(dx, dy);
+        float maxR = Ui.dp(ctx, 46) * globalScale, dist = (float) Math.hypot(dx, dy);
         if (dist > maxR && dist > 0f) { authorStickDx = dx * (maxR / dist); authorStickDy = dy * (maxR / dist); }
         else { authorStickDx = dx; authorStickDy = dy; }
-        float dead = Ui.dp(ctx, 13) * globalScale;
+        boolean wantRun = dist > maxR * 0.68f;
+        if (wantRun && !authorSprintHeld) { authorSprintHeld = true; keyDown(KeyEvent.KEYCODE_SHIFT_LEFT); }
+        else if (!wantRun && authorSprintHeld && lastLeftTapTime != -1L) { authorSprintHeld = false; keyUp(KeyEvent.KEYCODE_SHIFT_LEFT); }
+
+        float dead = Ui.dp(ctx, 12) * globalScale;
         java.util.ArrayList<Integer> want = new java.util.ArrayList<>();
         if (dist > dead) {
             double ang = Math.toDegrees(Math.atan2(dy, dx));
@@ -516,8 +574,10 @@ public class TouchOverlay extends FrameLayout
         for (int k : authorStickKeys) keyUp(k);
         authorStickKeys = new int[0];
         if (authorSprintHeld) { authorSprintHeld = false; keyUp(KeyEvent.KEYCODE_SHIFT_LEFT); }
+        if (lastLeftTapTime == -1L) lastLeftTapTime = 0L;
         authorStickPtr = -1; authorStickVisible = false; authorStickDx = 0f; authorStickDy = 0f;
     }
+
     private boolean authorTouch(MotionEvent e)
     {
         int action = e.getActionMasked(), idx = e.getActionIndex(), pid = e.getPointerId(idx);
@@ -526,24 +586,36 @@ public class TouchOverlay extends FrameLayout
             case MotionEvent.ACTION_POINTER_DOWN: {
                 float x = e.getX(idx), y = e.getY(idx);
                 if (authorMenuPtr < 0 && Math.hypot(x - authorMenuCx(), y - authorMenuCy()) <= authorMenuRadius() * 1.35f) {
-                    authorMenuPtr = pid; authorMenuPressed = true; keyDown(KeyEvent.KEYCODE_X); invalidate();
+                    authorMenuPtr = pid; authorMenuPressed = true; keyDown(KeyEvent.KEYCODE_ESCAPE); invalidate();
                     return true;
                 }
-                if (x < getWidth() * 0.48f && authorStickPtr < 0) {
+                if (authorActPtr < 0 && Math.hypot(x - authorActCx(), y - authorActCy()) <= authorActRadius() * 1.40f) {
+                    authorActPtr = pid; authorActDownX = x; authorActDownY = y;
+                    authorActSwiped = false; authorActSkipHeld = false;
+                    if (authorActHoldRunnable != null) { handler.removeCallbacks(authorActHoldRunnable); authorActHoldRunnable = null; }
+                    final int fpid = pid;
+                    authorActHoldRunnable = () -> {
+                        if (authorActPtr == fpid && !authorActSwiped) { authorActSkipHeld = true; keyDown(KeyEvent.KEYCODE_CTRL_LEFT); invalidate(); }
+                    };
+                    handler.postDelayed(authorActHoldRunnable, 260);
+                    invalidate();
+                    return true;
+                }
+                if (x < getWidth() * 0.50f && authorStickPtr < 0) {
                     long now = SystemClock.uptimeMillis();
                     boolean dbl = (now - lastLeftTapTime) <= 340L && Math.hypot(x - lastLeftTapX, y - lastLeftTapY) <= Ui.dp(ctx, 76);
                     authorStickPtr = pid; authorStickOriginX = x; authorStickOriginY = y;
                     authorStickDx = 0f; authorStickDy = 0f; authorStickDownTime = now;
                     if (authorStickShowRunnable != null) { handler.removeCallbacks(authorStickShowRunnable); authorStickShowRunnable = null; }
                     if (dbl) {
-                        lastLeftTapTime = 0L; authorStickVisible = true;
+                        lastLeftTapTime = -1L; authorStickVisible = true;
                         if (!authorSprintHeld) { authorSprintHeld = true; keyDown(KeyEvent.KEYCODE_SHIFT_LEFT); }
                         invalidate();
                     } else {
                         authorStickVisible = false;
                         final int fpid = pid;
                         authorStickShowRunnable = () -> { if (authorStickPtr == fpid) { authorStickVisible = true; invalidate(); } };
-                        handler.postDelayed(authorStickShowRunnable, 150);
+                        handler.postDelayed(authorStickShowRunnable, 130);
                     }
                     return true;
                 }
@@ -554,9 +626,15 @@ public class TouchOverlay extends FrameLayout
                 for (int i = 0; i < e.getPointerCount(); i++) {
                     int id = e.getPointerId(i);
                     float x = e.getX(i), y = e.getY(i);
-                    if (id == authorStickPtr) {
+                    if (id == authorActPtr) {
+                        if (!authorActSwiped && !authorActSkipHeld && Math.hypot(x - authorActDownX, y - authorActDownY) > Ui.dp(ctx, 22)) {
+                            authorActSwiped = true;
+                            if (authorActHoldRunnable != null) { handler.removeCallbacks(authorActHoldRunnable); authorActHoldRunnable = null; }
+                            invalidate();
+                        }
+                    } else if (id == authorStickPtr) {
                         float dx = x - authorStickOriginX, dy = y - authorStickOriginY;
-                        if (!authorStickVisible && Math.hypot(dx, dy) > Ui.dp(ctx, 14)) {
+                        if (!authorStickVisible && Math.hypot(dx, dy) > Ui.dp(ctx, 12)) {
                             if (authorStickShowRunnable != null) { handler.removeCallbacks(authorStickShowRunnable); authorStickShowRunnable = null; }
                             authorStickVisible = true;
                         }
@@ -571,7 +649,16 @@ public class TouchOverlay extends FrameLayout
             case MotionEvent.ACTION_CANCEL:
                 if (action == MotionEvent.ACTION_CANCEL) { releaseAll(); return true; }
                 if (pid == authorMenuPtr) {
-                    authorMenuPtr = -1; authorMenuPressed = false; keyUp(KeyEvent.KEYCODE_X); invalidate();
+                    authorMenuPtr = -1; authorMenuPressed = false; keyUp(KeyEvent.KEYCODE_ESCAPE); invalidate();
+                } else if (pid == authorActPtr) {
+                    if (authorActHoldRunnable != null) { handler.removeCallbacks(authorActHoldRunnable); authorActHoldRunnable = null; }
+                    if (authorActSkipHeld) { authorActSkipHeld = false; keyUp(KeyEvent.KEYCODE_CTRL_LEFT); }
+                    else {
+                        final int keyToPulse = authorActSwiped ? KeyEvent.KEYCODE_X : KeyEvent.KEYCODE_Z;
+                        keyDown(keyToPulse);
+                        handler.postDelayed(() -> keyUp(keyToPulse), 55);
+                    }
+                    authorActPtr = -1; authorActSwiped = false; invalidate();
                 } else if (pid == authorStickPtr) {
                     if (authorStickShowRunnable != null) { handler.removeCallbacks(authorStickShowRunnable); authorStickShowRunnable = null; }
                     boolean wasStick = authorStickVisible;
@@ -731,7 +818,7 @@ public class TouchOverlay extends FrameLayout
         b.setAllCaps(false);
         b.setTextSize(12);
         b.setTextColor(0xFF141414);
-        b.setBackground(Ui.rounded(0xFFDDD8CE, Ui.dp(ctx, 8)));
+        b.setBackground(Ui.rounded(0xFFC22942, Ui.dp(ctx, 8)));
         b.setPadding(Ui.dp(ctx, 8), 0, Ui.dp(ctx, 8), 0);
         b.setMinHeight(0);
         b.setMinimumHeight(Ui.dp(ctx, 34));
@@ -762,7 +849,7 @@ public class TouchOverlay extends FrameLayout
         }));
         CheckBox mouse = new CheckBox(ctx);
         mouse.setText("Мышь");
-        mouse.setTextColor(0xFFDDD8CE);
+        mouse.setTextColor(0xFFF3E9EB);
         mouse.setChecked(layout.mouseMode);
         mouse.setOnCheckedChangeListener((b, on) -> layout.mouseMode = on);
         row1.addView(mouse);

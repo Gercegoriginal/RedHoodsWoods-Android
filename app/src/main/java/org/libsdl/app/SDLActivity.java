@@ -1517,7 +1517,6 @@ public class SDLActivity extends Activity implements View.OnSystemUiVisibilityCh
         // create dialog with title and a listener to wake up calling thread
 
         final AlertDialog dialog = new AlertDialog.Builder(this).create();
-        dialog.setTitle(args.getString("title"));
         dialog.setCancelable(false);
         dialog.setOnDismissListener(new DialogInterface.OnDismissListener() {
             @Override
@@ -1528,97 +1527,103 @@ public class SDLActivity extends Activity implements View.OnSystemUiVisibilityCh
             }
         });
 
-        // create text
+        // Styled Red Hood's Woods dialog
+        final float d = getResources().getDisplayMetrics().density;
+        android.graphics.drawable.GradientDrawable cardBg = new android.graphics.drawable.GradientDrawable();
+        cardBg.setColor(0xFF1A1013);
+        cardBg.setCornerRadius(24f * d);
+        cardBg.setStroke(Math.max(1, (int) (1.2f * d)), 0xFF4A2029);
 
-        TextView message = new TextView(this);
-        message.setPadding(40, 35, 40, 35);
-        message.setGravity(Gravity.CENTER);
-        message.setText(args.getString("message"));
-        if (textColor != Color.TRANSPARENT) {
-            message.setTextColor(textColor);
+        LinearLayout card = new LinearLayout(this);
+        card.setOrientation(LinearLayout.VERTICAL);
+        card.setBackground(cardBg);
+        int pad = (int) (20 * d);
+        card.setPadding(pad, pad, pad, pad);
+
+        TextView badge = new TextView(this);
+        badge.setText("RED HOOD'S WOODS");
+        badge.setTextSize(10f);
+        badge.setTextColor(0xFFFAF2F3);
+        badge.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
+        android.graphics.drawable.GradientDrawable badgeBg = new android.graphics.drawable.GradientDrawable();
+        badgeBg.setColor(0xFFC22942);
+        badgeBg.setCornerRadius(100f * d);
+        badge.setBackground(badgeBg);
+        badge.setPadding((int) (10 * d), (int) (3 * d), (int) (10 * d), (int) (3 * d));
+        LinearLayout.LayoutParams bLp0 = new LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        bLp0.bottomMargin = (int) (10 * d);
+        card.addView(badge, bLp0);
+
+        String titleStr = args.getString("title");
+        if (titleStr != null && !titleStr.isEmpty()) {
+            TextView tvTitle = new TextView(this);
+            tvTitle.setText(titleStr);
+            tvTitle.setTextSize(17f);
+            tvTitle.setTextColor(0xFFF3E9EB);
+            tvTitle.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
+            LinearLayout.LayoutParams tLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            tLp.bottomMargin = (int) (8 * d);
+            card.addView(tvTitle, tLp);
         }
 
-        // create buttons
+        android.widget.ScrollView sv = new android.widget.ScrollView(this);
+        TextView message = new TextView(this);
+        message.setText(args.getString("message"));
+        message.setTextSize(13f);
+        message.setTextColor(0xFFD9C2C6);
+        message.setTextIsSelectable(true);
+        sv.addView(message);
+        LinearLayout.LayoutParams svLp = new LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f);
+        svLp.bottomMargin = (int) (16 * d);
+        card.addView(sv, svLp);
 
         int[] buttonFlags = args.getIntArray("buttonFlags");
         int[] buttonIds = args.getIntArray("buttonIds");
         String[] buttonTexts = args.getStringArray("buttonTexts");
-
         final SparseArray<Button> mapping = new SparseArray<Button>();
-
         LinearLayout buttons = new LinearLayout(this);
         buttons.setOrientation(LinearLayout.HORIZONTAL);
-        buttons.setGravity(Gravity.CENTER);
+        buttons.setGravity(Gravity.END);
+
         for (int i = 0; i < buttonTexts.length; ++i) {
             Button button = new Button(this);
             final int id = buttonIds[i];
-            button.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View v) {
-                    messageboxSelection[0] = id;
-                    dialog.dismiss();
-                }
-            });
-            if (buttonFlags[i] != 0) {
-                // see SDL_messagebox.h
-                if ((buttonFlags[i] & 0x00000001) != 0) {
-                    mapping.put(KeyEvent.KEYCODE_ENTER, button);
-                }
-                if ((buttonFlags[i] & 0x00000002) != 0) {
-                    mapping.put(KeyEvent.KEYCODE_ESCAPE, button); /* API 11 */
-                }
-            }
+            button.setOnClickListener(v -> { messageboxSelection[0] = id; dialog.dismiss(); });
+            if ((buttonFlags[i] & 1) != 0) mapping.put(KeyEvent.KEYCODE_ENTER, button);
+            if ((buttonFlags[i] & 2) != 0) mapping.put(KeyEvent.KEYCODE_ESCAPE, button);
             button.setText(buttonTexts[i]);
-            if (textColor != Color.TRANSPARENT) {
-                button.setTextColor(textColor);
-            }
-            if (buttonBorderColor != Color.TRANSPARENT) {
-                // TODO set color for border of messagebox button
-            }
-            if (buttonBackgroundColor != Color.TRANSPARENT) {
-                Drawable drawable = button.getBackground();
-                if (drawable == null) {
-                    // setting the color this way removes the style
-                    button.setBackgroundColor(buttonBackgroundColor);
-                } else {
-                    // setting the color this way keeps the style (gradient, padding, etc.)
-                    drawable.setColorFilter(buttonBackgroundColor, PorterDuff.Mode.MULTIPLY);
-                }
-            }
-            if (buttonSelectedColor != Color.TRANSPARENT) {
-                // TODO set color for selected messagebox button
-            }
-            buttons.addView(button);
+            button.setAllCaps(false);
+            button.setTextSize(14f);
+            button.setTextColor(0xFFFAF2F3);
+            button.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
+            android.graphics.drawable.GradientDrawable btnBg = new android.graphics.drawable.GradientDrawable();
+            btnBg.setColor(0xFFC22942);
+            btnBg.setCornerRadius(14f * d);
+            button.setBackground(btnBg);
+            button.setPadding((int) (18 * d), (int) (8 * d), (int) (18 * d), (int) (8 * d));
+            LinearLayout.LayoutParams bLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            if (i > 0) bLp.leftMargin = (int) (10 * d);
+            buttons.addView(button, bLp);
         }
+        card.addView(buttons, new LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
-        // create content
-
-        LinearLayout content = new LinearLayout(this);
-        content.setOrientation(LinearLayout.VERTICAL);
-        content.addView(message);
-        content.addView(buttons);
-        if (backgroundColor != Color.TRANSPARENT) {
-            content.setBackgroundColor(backgroundColor);
-        }
-
-        // add content to dialog and return
-
-        dialog.setView(content);
-        dialog.setOnKeyListener(new Dialog.OnKeyListener() {
-            @Override
-            public boolean onKey(DialogInterface d, int keyCode, KeyEvent event) {
-                Button button = mapping.get(keyCode);
-                if (button != null) {
-                    if (event.getAction() == KeyEvent.ACTION_UP) {
-                        button.performClick();
-                    }
-                    return true; // also for ignored actions
-                }
-                return false;
+        dialog.setView(card);
+        dialog.setOnKeyListener((dInt, keyCode, event) -> {
+            Button button = mapping.get(keyCode);
+            if (button != null) {
+                if (event.getAction() == KeyEvent.ACTION_UP) button.performClick();
+                return true;
             }
+            return false;
         });
-
         dialog.show();
+        if (dialog.getWindow() != null)
+            dialog.getWindow().setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(Color.TRANSPARENT));
     }
 
     private final Runnable rehideSystemUi = new Runnable() {

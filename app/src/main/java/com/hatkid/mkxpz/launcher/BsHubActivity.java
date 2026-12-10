@@ -301,7 +301,7 @@ public class BsHubActivity extends Activity
         if (strokeColor != 0)
             bg.setStroke(Math.max(1, dp(1)), strokeColor);
         if (ripple && Build.VERSION.SDK_INT >= 21) {
-            int rColor = (fillColor == MILK_PRIMARY) ? 0x33141414 : 0x2ADDD8CE;
+            int rColor = (fillColor == MILK_PRIMARY) ? 0x33141414 : 0x2AC22942;
             return new RippleDrawable(ColorStateList.valueOf(rColor), bg, null);
         }
         return bg;
@@ -546,7 +546,7 @@ public class BsHubActivity extends Activity
     private void addDivider(LinearLayout parent)
     {
         View div = new View(this);
-        div.setBackgroundColor(0x22DDD8CE);
+        div.setBackgroundColor(0x22C22942);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT, Math.max(1, dp(1)));
         lp.topMargin = dp(2);

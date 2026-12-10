@@ -420,11 +420,11 @@ public class MainActivity extends SDLActivity
     {
         sShowFps = com.hatkid.mkxpz.ui.BsPrefs.isShowFps(this);
         mFpsView = new android.widget.TextView(this);
-        mFpsView.setTextColor(0xFFDDD8CE);
+        mFpsView.setTextColor(0xFFF3E9EB);
         mFpsView.setTextSize(11);
         android.graphics.drawable.GradientDrawable fpsBg = new android.graphics.drawable.GradientDrawable();
-        fpsBg.setColor(0xCC1D1C1A);
-        fpsBg.setStroke(Math.max(1, Ui.dp(this, 1)), 0xFF33302C);
+        fpsBg.setColor(0xCC1A1013);
+        fpsBg.setStroke(Math.max(1, Ui.dp(this, 1)), 0xFF4A2029);
         fpsBg.setCornerRadius(Ui.dp(this, 10));
         mFpsView.setBackground(fpsBg);
         mFpsView.setPadding(Ui.dp(this, 8), Ui.dp(this, 3), Ui.dp(this, 8), Ui.dp(this, 3));
@@ -442,10 +442,10 @@ public class MainActivity extends SDLActivity
         mMenuButton.setImageResource(R.drawable.ic_menu);
         android.graphics.drawable.GradientDrawable mbBg = new android.graphics.drawable.GradientDrawable();
         mbBg.setShape(android.graphics.drawable.GradientDrawable.OVAL);
-        mbBg.setColor(0xE6DDD8CE);
-        mbBg.setStroke(Ui.dp(this, 1), 0xFF141414);
+        mbBg.setColor(0xE6C22942);
+        mbBg.setStroke(Ui.dp(this, 1), 0xFFFAF2F3);
         mMenuButton.setBackground(mbBg);
-        mMenuButton.setColorFilter(0xFF141414, android.graphics.PorterDuff.Mode.SRC_IN);
+        mMenuButton.setColorFilter(0xFFFAF2F3, android.graphics.PorterDuff.Mode.SRC_IN);
         mMenuButton.setAlpha(0.82f);
         int p = Ui.dp(this, 8);
         mMenuButton.setPadding(p, p, p, p);
@@ -683,7 +683,7 @@ public class MainActivity extends SDLActivity
         card.setPadding(pad, pad, Ui.dp(this, 14), pad);
         android.graphics.drawable.GradientDrawable bg = new android.graphics.drawable.GradientDrawable();
         bg.setColor(0xEE141414);
-        bg.setStroke(Ui.dp(this, 1), 0xFFDDD8CE);
+        bg.setStroke(Ui.dp(this, 1), 0xFFF3E9EB);
         bg.setCornerRadius(Ui.dp(this, 10));
         card.setBackground(bg);
         if (android.os.Build.VERSION.SDK_INT >= 21) card.setElevation(Ui.dp(this, 12));
@@ -697,7 +697,7 @@ public class MainActivity extends SDLActivity
             iv.setScaleType(android.widget.ImageView.ScaleType.CENTER_CROP);
             android.graphics.drawable.GradientDrawable ibg = new android.graphics.drawable.GradientDrawable();
             ibg.setCornerRadius(Ui.dp(this, 8));
-            ibg.setStroke(Math.max(1, Ui.dp(this, 1)), 0xFFDDD8CE);
+            ibg.setStroke(Math.max(1, Ui.dp(this, 1)), 0xFFF3E9EB);
             iv.setBackground(ibg);
             if (android.os.Build.VERSION.SDK_INT >= 21) iv.setClipToOutline(true);
             card.addView(iv, blp);
@@ -705,10 +705,10 @@ public class MainActivity extends SDLActivity
             android.widget.TextView badge = new android.widget.TextView(this);
             badge.setText("★");
             badge.setTextSize(20);
-            badge.setTextColor(0xFF141414);
+            badge.setTextColor(0xFFFAF2F3);
             badge.setGravity(android.view.Gravity.CENTER);
             android.graphics.drawable.GradientDrawable badgeBg = new android.graphics.drawable.GradientDrawable();
-            badgeBg.setColor(0xFFDDD8CE);
+            badgeBg.setColor(0xFFC22942);
             badgeBg.setCornerRadius(Ui.dp(this, 8));
             badge.setBackground(badgeBg);
             card.addView(badge, blp);
@@ -717,7 +717,7 @@ public class MainActivity extends SDLActivity
         android.widget.LinearLayout col = new android.widget.LinearLayout(this);
         col.setOrientation(android.widget.LinearLayout.VERTICAL);
         col.addView(Ui.text(this, en ? "ACHIEVEMENT UNLOCKED" : "ДОСТИЖЕНИЕ ПОЛУЧЕНО", 10, 0xFFA8A298));
-        col.addView(Ui.text(this, title, 14, 0xFFDDD8CE));
+        col.addView(Ui.text(this, title, 14, 0xFFF3E9EB));
         if (!desc.isEmpty()) col.addView(Ui.text(this, desc, 11, 0xFFB8B2A6));
         card.addView(col);
 
