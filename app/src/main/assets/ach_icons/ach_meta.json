@@ -1,0 +1,457 @@
+[
+  {
+    "id": "HIENA",
+    "ru_name": "Гиена Голода",
+    "ru_desc": "Победить Гиену Голода",
+    "en_name": "Hyena of Hunger",
+    "en_desc": "Defeat Hyena of Hunger"
+  },
+  {
+    "id": "HENZERU",
+    "ru_name": "Гензель и Гретель",
+    "ru_desc": "Победить Гензеля и Гретель",
+    "en_name": "Hansel and Gretel",
+    "en_desc": "Defeat Hansel and Gretel"
+  },
+  {
+    "id": "HAMERUN",
+    "ru_name": "Гамельнский крысолов",
+    "ru_desc": "Победить Гамельнского крысолова",
+    "en_name": "Pied Piper of Elixir",
+    "en_desc": "Defeat Pied Piper of Elixir"
+  },
+  {
+    "id": "HADAKA",
+    "ru_name": "Голый король",
+    "ru_desc": "Победить Голого короля",
+    "en_name": "Iron King",
+    "en_desc": "Defeat Iron King"
+  },
+  {
+    "id": "YROIKISHI",
+    "ru_name": "Рыцарь в доспехах",
+    "ru_desc": "Победить Рыцаря в доспехах",
+    "en_name": "Knight in Armor",
+    "en_desc": "Defeat Knight in Armor"
+  },
+  {
+    "id": "ADAMU",
+    "ru_name": "Адам",
+    "ru_desc": "Победить Адама",
+    "en_name": "Beauty and the Beast",
+    "en_desc": "Defeat Beast Adam, La Belle"
+  },
+  {
+    "id": "TAIYOUNOKISHI",
+    "ru_name": "Рыцарь Солнца",
+    "ru_desc": "Победить Рыцаря Солнца",
+    "en_name": "Knight of the Sun Apollo, Knight of the Wind Boreas",
+    "en_desc": "Defeat Knight of the Sun Apollo, Knight of the Wind Boreas"
+  },
+  {
+    "id": "SHINDERERA",
+    "ru_name": "Золушка",
+    "ru_desc": "Победить Золушку",
+    "en_name": "Ash-clad Princess Cinderella",
+    "en_desc": "Defeat Ash-clad Princess Cinderella"
+  },
+  {
+    "id": "KURAKEN",
+    "ru_name": "Кракен",
+    "ru_desc": "Победить Кракена",
+    "en_name": "Trashlord Kraken",
+    "en_desc": "Defeat Trashlord Kraken"
+  },
+  {
+    "id": "RIRITH",
+    "ru_name": "Лилит",
+    "ru_desc": "Победить Лилит",
+    "en_name": "Divine Mistake Lilith",
+    "en_desc": "Defeat Divine Mistake Lilith"
+  },
+  {
+    "id": "BEHIMOS",
+    "ru_name": "Бегемот",
+    "ru_desc": "Победить Бегемота",
+    "en_name": "Monster Behemoth",
+    "en_desc": "Defeat Monster Behemoth"
+  },
+  {
+    "id": "PATORASH",
+    "ru_name": "Патраш",
+    "ru_desc": "Победить Патраша",
+    "en_name": "Devourer Patrasche",
+    "en_desc": "Defeat Devourer Patrasche"
+  },
+  {
+    "id": "KANSHISHA",
+    "ru_name": "Наблюдатель",
+    "ru_desc": "Победить Наблюдателя",
+    "en_name": "One Who Observes",
+    "en_desc": "Defeat One Who Observes"
+  },
+  {
+    "id": "BAFO",
+    "ru_name": "Бафомет",
+    "ru_desc": "Победить Бафомета",
+    "en_name": "Black Judge Baphomet",
+    "en_desc": "Defeat Black Judge Baphomet"
+  },
+  {
+    "id": "KOKURYU",
+    "ru_name": "Чёрный дракон",
+    "ru_desc": "Победить Чёрного дракона",
+    "en_name": "Black Drake Caramille",
+    "en_desc": "Defeat Black Drake Caramille"
+  },
+  {
+    "id": "KAERU",
+    "ru_name": "Король-лягушонок",
+    "ru_desc": "Победить Короля-лягушонка",
+    "en_name": "Princess Frog",
+    "en_desc": "Defeat Princess Frog"
+  },
+  {
+    "id": "NINGYO",
+    "ru_name": "Русалочка",
+    "ru_desc": "Победить Русалочку",
+    "en_name": "Little Mermaid",
+    "en_desc": "Defeat Little Mermaid"
+  },
+  {
+    "id": "HANCE",
+    "ru_name": "Ганс",
+    "ru_desc": "Победить Ганса",
+    "en_name": "Iron Hans",
+    "en_desc": "Defeat Iron Hans"
+  },
+  {
+    "id": "SHIRAYUKI",
+    "ru_name": "Белоснежка",
+    "ru_desc": "Победить Белоснежку",
+    "en_name": "Snow White",
+    "en_desc": "Defeat Snow White"
+  },
+  {
+    "id": "RAPUN",
+    "ru_name": "Рапунцель",
+    "ru_desc": "Победить Рапунцель",
+    "en_name": "Rapunzel",
+    "en_desc": "Defeat Rapunzel"
+  },
+  {
+    "id": "MAKINOBASHA",
+    "ru_name": "Карета",
+    "ru_desc": "Победить Карету",
+    "en_name": "Pumpkin Carriage",
+    "en_desc": "Defeat Pumpkin Carriage"
+  },
+  {
+    "id": "KUROKISHI",
+    "ru_name": "Чёрный рыцарь",
+    "ru_desc": "Победить Чёрного рыцаря",
+    "en_name": "Black Vanguard Lindamea",
+    "en_desc": "Defeat Black Vanguard Lindamea"
+  },
+  {
+    "id": "VIRUTO",
+    "ru_name": "Вилт",
+    "ru_desc": "Победить Вилта",
+    "en_name": "Demonbeast Vilt",
+    "en_desc": "Defeat Demonbeast Vilt"
+  },
+  {
+    "id": "BUMEREN",
+    "ru_name": "Бременские музыканты",
+    "ru_desc": "Победить Бременских музыкантов",
+    "en_name": "Town Musicians of Bremen",
+    "en_desc": "Defeat Silent Donkey, Murderous Dog, Mesmerizin"
+  },
+  {
+    "id": "BANDA",
+    "ru_name": "Брандашмыг",
+    "ru_desc": "Победить Брандашмыга",
+    "en_name": "Bandersnatch",
+    "en_desc": "Defeat Bandersnatch"
+  },
+  {
+    "id": "UTAUHONE",
+    "ru_name": "Поющая кость",
+    "ru_desc": "Победить Поющую кость",
+    "en_name": "Singing Bone",
+    "en_desc": "Defeat Singing Bone"
+  },
+  {
+    "id": "JABA",
+    "ru_name": "Бармаглот",
+    "ru_desc": "Победить Бармаглота",
+    "en_name": "Jabberwock",
+    "en_desc": "Defeat Jabberwock"
+  },
+  {
+    "id": "AKAZUKIN",
+    "ru_name": "Красная Шапочка",
+    "ru_desc": "Победить Красную Шапочку",
+    "en_name": "Red Hood, Poro",
+    "en_desc": "Defeat Red Hood, Poro"
+  },
+  {
+    "id": "SHIRASU",
+    "ru_name": "Сирас",
+    "ru_desc": "Победить Сираса",
+    "en_name": "Beloved White Dragon Shirasu",
+    "en_desc": "Defeat Beloved White Dragon Shirasu"
+  },
+  {
+    "id": "VICTORIA",
+    "ru_name": "Виктория",
+    "ru_desc": "Победить Викторию",
+    "en_name": "Demon of Desire Victoria",
+    "en_desc": "Defeat Demon of Desire Victoria"
+  },
+  {
+    "id": "A_END",
+    "ru_name": "Концовка A",
+    "ru_desc": "Открыть концовку A",
+    "en_name": "A End",
+    "en_desc": "Complete A End"
+  },
+  {
+    "id": "B_END",
+    "ru_name": "Концовка B",
+    "ru_desc": "Открыть концовку B",
+    "en_name": "B End",
+    "en_desc": "Complete B End"
+  },
+  {
+    "id": "C_END",
+    "ru_name": "Концовка C",
+    "ru_desc": "Открыть концовку C",
+    "en_name": "C End",
+    "en_desc": "Complete C End"
+  },
+  {
+    "id": "D_END",
+    "ru_name": "Концовка D",
+    "ru_desc": "Открыть концовку D",
+    "en_name": "D End",
+    "en_desc": "Complete D End"
+  },
+  {
+    "id": "DOROSH_END",
+    "ru_name": "Концовка Дороти",
+    "ru_desc": "Открыть концовку Дороти",
+    "en_name": "Dorothy End",
+    "en_desc": "Complete Dorothy End"
+  },
+  {
+    "id": "LEAF_END",
+    "ru_name": "Концовка Лиф",
+    "ru_desc": "Открыть концовку Лиф",
+    "en_name": "Leaf End",
+    "en_desc": "Complete Leaf End"
+  },
+  {
+    "id": "ERUMA_END",
+    "ru_name": "Концовка Эльмы",
+    "ru_desc": "Открыть концовку Эльмы",
+    "en_name": "Elma End",
+    "en_desc": "Complete Elma End"
+  },
+  {
+    "id": "GESU_END",
+    "ru_name": "Концовка Гесу",
+    "ru_desc": "Открыть концовку Гесу",
+    "en_name": "Goose End",
+    "en_desc": "Complete Goose End"
+  },
+  {
+    "id": "JANU_END",
+    "ru_name": "Концовка Жанны",
+    "ru_desc": "Открыть концовку Жанны",
+    "en_name": "Jeanne End",
+    "en_desc": "Complete Jeanne End"
+  },
+  {
+    "id": "KATARINA_END",
+    "ru_name": "Концовка Катарины",
+    "ru_desc": "Открыть концовку Катарины",
+    "en_name": "Catherine End",
+    "en_desc": "Complete Catherine End"
+  },
+  {
+    "id": "REDHOOD_END",
+    "ru_name": "Концовка Красной Шапочки",
+    "ru_desc": "Открыть концовку Красной Шапочки",
+    "en_name": "Red Hood End",
+    "en_desc": "Complete Red Hood End"
+  },
+  {
+    "id": "MIRANDA_END",
+    "ru_name": "Концовка Миранды",
+    "ru_desc": "Открыть концовку Миранды",
+    "en_name": "Miranda End",
+    "en_desc": "Complete Miranda End"
+  },
+  {
+    "id": "ERIZABEDO_END",
+    "ru_name": "Концовка Елизаветы",
+    "ru_desc": "Открыть концовку Елизаветы",
+    "en_name": "Elisabeth End",
+    "en_desc": "Complete Elisabeth End"
+  },
+  {
+    "id": "VIKUTORIA_END",
+    "ru_name": "Концовка Виктории",
+    "ru_desc": "Открыть концовку Виктории",
+    "en_name": "Victoria End",
+    "en_desc": "Complete Victoria End"
+  },
+  {
+    "id": "HELKAISER",
+    "ru_name": "Хелкайзер",
+    "ru_desc": "Победить Хелкайзера",
+    "en_name": "Undead Drake Helkaiser",
+    "en_desc": "Defeat Undead Drake Helkaiser"
+  },
+  {
+    "id": "SHIKIJOU",
+    "ru_name": "Демон похоти",
+    "ru_desc": "Победить Демона похоти",
+    "en_name": "Lust Demon Satyr",
+    "en_desc": "Defeat Lust Demon Satyr"
+  },
+  {
+    "id": "AHIRU",
+    "ru_name": "Гадкий утёнок",
+    "ru_desc": "Победить Гадкого утёнка",
+    "en_name": "Ugly Duckling",
+    "en_desc": "Defeat Ugly Duckling"
+  },
+  {
+    "id": "GOUMONJOOU",
+    "ru_name": "Королева пыток",
+    "ru_desc": "Победить Королеву пыток",
+    "en_name": "Torture Queen Elisabeth Bathory",
+    "en_desc": "Defeat Torture Queen Elisabeth Bathory"
+  },
+  {
+    "id": "MAMENOKI",
+    "ru_name": "Бобовый стебель",
+    "ru_desc": "Победить Бобовый стебель",
+    "en_name": "The Beanstalk Jack",
+    "en_desc": "Defeat The Beanstalk Jack"
+  },
+  {
+    "id": "NOROWASHIANI",
+    "ru_name": "Проклятый брат",
+    "ru_desc": "Победить Проклятого брата",
+    "en_name": "Cursed Brother Hansel",
+    "en_desc": "Defeat Cursed Brother Hansel"
+  },
+  {
+    "id": "NOROWASHIIMO",
+    "ru_name": "Проклятая сестра",
+    "ru_desc": "Победить Проклятую сестру",
+    "en_name": "Cursed Sister Gretel",
+    "en_desc": "Defeat Cursed Sister Gretel"
+  },
+  {
+    "id": "MATCHIURI",
+    "ru_name": "Девочка со спичками",
+    "ru_desc": "Победить Девочку со спичками",
+    "en_name": "Little Match Girl",
+    "en_desc": "Defeat Little Match Girl"
+  },
+  {
+    "id": "GOOSE",
+    "ru_name": "Матушка Гусыня",
+    "ru_desc": "Победить Матушку Гусыню",
+    "en_name": "Golden Goose",
+    "en_desc": "Defeat Golden Goose"
+  },
+  {
+    "id": "ARAJIN",
+    "ru_name": "Аладдин",
+    "ru_desc": "Победить Аладдина",
+    "en_name": "Mage Aladdin",
+    "en_desc": "Defeat Mage Aladdin"
+  },
+  {
+    "id": "PETERNPAN",
+    "ru_name": "Питер Пэн",
+    "ru_desc": "Победить Питера Пэна",
+    "en_name": "Petern Pan",
+    "en_desc": "Defeat Petern Pan"
+  },
+  {
+    "id": "SEIJOKATARINA",
+    "ru_name": "Святая Катарина",
+    "ru_desc": "Победить Святую Катарину",
+    "en_name": "Saint Catherine",
+    "en_desc": "Defeat Saint Catherine"
+  },
+  {
+    "id": "TOKEIWANI",
+    "ru_name": "Крокодил с часами",
+    "ru_desc": "Победить Крокодила с часами",
+    "en_name": "Clock Crok",
+    "en_desc": "Defeat Clock Crok"
+  },
+  {
+    "id": "SHINDOBATO",
+    "ru_name": "Синдбад",
+    "ru_desc": "Победить Синдбада",
+    "en_name": "King Sinbad",
+    "en_desc": "Defeat King Sinbad"
+  },
+  {
+    "id": "FURYU",
+    "ru_name": "Древний дракон",
+    "ru_desc": "Победить Древнего дракона",
+    "en_name": "Rotting Drake Helkaiser",
+    "en_desc": "Defeat Rotting Drake Helkaiser"
+  },
+  {
+    "id": "SEIJUJANNU",
+    "ru_name": "Святая Жанна",
+    "ru_desc": "Победить Святую Жанну",
+    "en_name": "Holy Beast Jeanne d'Arc",
+    "en_desc": "Defeat Holy Beast Jeanne d'Arc"
+  },
+  {
+    "id": "HIRYUHERU",
+    "ru_name": "Виверна Хелл",
+    "ru_desc": "Победить Виверну Хелл",
+    "en_name": "Drake Helkaiser",
+    "en_desc": "Defeat Drake Helkaiser"
+  },
+  {
+    "id": "VAMPARE",
+    "ru_name": "Вампир",
+    "ru_desc": "Победить Вампира",
+    "en_name": "Vampire",
+    "en_desc": "Defeat Vampire"
+  },
+  {
+    "id": "ROBANOOU",
+    "ru_name": "Ослиный король",
+    "ru_desc": "Победить Ослиного короля",
+    "en_name": "Donkey King",
+    "en_desc": "Defeat Donkey King"
+  },
+  {
+    "id": "DEMON",
+    "ru_name": "Демон",
+    "ru_desc": "Победить Демона",
+    "en_name": "Nameless Demon",
+    "en_desc": "Defeat Nameless Demon"
+  },
+  {
+    "id": "ITENDEDTHESTORY",
+    "ru_name": "Конец сказки",
+    "ru_desc": "Завершить историю",
+    "en_name": "IT ENDED THE STORY",
+    "en_desc": "Defeat ？？？"
+  }
+]
