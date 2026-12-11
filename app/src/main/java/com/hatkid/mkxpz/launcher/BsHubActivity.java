@@ -197,9 +197,6 @@ public class BsHubActivity extends Activity
             runOnUiThread(() -> {
                 mExtracting = false;
                 try { dlg.dismiss(); } catch (Exception ignored) {}
-                if (fErr == null && isGameEn()) {
-                    applyGameLanguage(true);
-                }
                 if (fErr != null) {
                     Toast.makeText(this, "Extract error: " + fErr, Toast.LENGTH_LONG).show();
                 }
@@ -437,17 +434,6 @@ public class BsHubActivity extends Activity
             });
         addDivider(settings);
 
-        mGameLangBadge = addSettingRow(settings,
-            en ? "Game Language" : "Язык игры",
-            en ? "Switches Data folder (RU / EN) while keeping saves" : "Переключает папку Data (RU / EN), сейвы сохраняются",
-            () -> {
-                boolean nextEn = !isGameEn();
-                setGameEn(nextEn);
-                applyGameLanguage(nextEn);
-                refreshState();
-            });
-        addDivider(settings);
-
         addSettingRow(settings,
             en ? "Saves" : "Сохранения",
             en ? "Import (.rvdata2) or export saves (.zip)" : "Импорт (.rvdata2) и экспорт сохранений (.zip)",
@@ -585,9 +571,6 @@ public class BsHubActivity extends Activity
         mFpsBadge.setBackground(surfaceDrawable(fps ? MILK_PRIMARY : BG_TONAL, STROKE_SUBTLE, 100, false));
         mFpsBadge.setTextColor(fps ? ON_MILK : TEXT_SECONDARY);
         mLangBadge.setText(en ? "EN" : "RU");
-        if (mGameLangBadge != null) {
-            mGameLangBadge.setText(isGameEn() ? "EN" : "RU");
-        }
 
     }
 
@@ -628,8 +611,8 @@ public class BsHubActivity extends Activity
             this,
             "Red Hood's Woods — Android Port",
             en
-                ? "Developed by Gerceg (admin of Telegram channel «Геймпад в кармане»)\n\nEngine base: mkxp-z\n\n• Top dark Material 3 menu\n• Movable joystick & 4-way D-pad\n• Balanced 16:10 / Original 4:3 screen\n• RU / EN language switcher\n• Saves & logs export"
-                : "Разработал Gerceg (админ телеграм-канала «Геймпад в кармане»)\n\nОснова: движок mkxp-z\n\n• Верхнее тёмное Material 3 меню\n• Подвижный стик и раздельная крестовина\n• Экран 16:10 (Умеренный) и 4:3 (Оригинал)\n• Переключение языка игры (RU / EN)\n• Импорт/экспорт сохранений и логов",
+                ? "Developed by Gerceg (admin of Telegram channel «Геймпад в кармане»)\n\nEngine base: mkxp-z\n\n• Top dark Material 3 menu\n• Movable joystick & 4-way D-pad\n• Balanced 16:10 / Original 4:3 screen\n• Saves & logs export"
+                : "Разработал Gerceg (админ телеграм-канала «Геймпад в кармане»)\n\nОснова: движок mkxp-z\n\n• Верхнее тёмное Material 3 меню\n• Подвижный стик и раздельная крестовина\n• Экран 16:10 (Умеренный) и 4:3 (Оригинал)\n• Импорт/экспорт сохранений и логов",
             en ? "Close" : "Закрыть",
             "Telegram",
             this::openTelegram
@@ -931,7 +914,6 @@ public class BsHubActivity extends Activity
             android.content.pm.PackageInfo pi = getPackageManager().getPackageInfo(getPackageName(), 0);
             sb.append("App: ").append(pi.versionName).append(" (").append(pi.versionCode).append(")\n");
         } catch (Exception ignored) {}
-        sb.append("Game language: ").append(isGameEn() ? "EN" : "RU").append("\n");
 
         java.io.File gameDir = new java.io.File(com.hatkid.mkxpz.AppPaths.games(this), "RedHoodsWoods");
         sb.append("Game dir: ").append(gameDir.getAbsolutePath()).append(" (exists=").append(gameDir.isDirectory()).append(")\n");
