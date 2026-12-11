@@ -436,6 +436,7 @@ public class MainActivity extends SDLActivity
         flp.addRule(RelativeLayout.ALIGN_PARENT_RIGHT);
         flp.setMargins(0, Ui.dp(this, 4), Ui.dp(this, 4), 0);
         mLayout.addView(mFpsView, flp);
+        startFpsWatcher();
 
         // Small translucent hamburger button (top-left)
         mMenuButton = new ImageButton(this);
@@ -475,6 +476,19 @@ public class MainActivity extends SDLActivity
     private boolean isEn()
     {
         return com.hatkid.mkxpz.ui.BsPrefs.isEn(this);
+    }
+
+    private void startFpsWatcher()
+    {
+        final android.os.Handler h = new android.os.Handler(android.os.Looper.getMainLooper());
+        h.postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                if (isFinishing()) return;
+                updateFpsLabel();
+                h.postDelayed(this, 1000);
+            }
+        }, 1000);
     }
 
     private void updateFpsLabel()

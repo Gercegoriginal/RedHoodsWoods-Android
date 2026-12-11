@@ -485,13 +485,13 @@ public class TouchOverlay extends FrameLayout
         cv.drawText(hint, acx, acy + ar + Ui.dp(ctx, 12) * globalScale, textP);
 
         if (authorStickVisible) {
-            float sr = Ui.dp(ctx, 64) * globalScale, kr = sr * 0.40f;
+            float sr = Ui.dp(ctx, 76) * globalScale, kr = sr * 0.36f;
             fill.setColor(0x99120A0C);
             cv.drawCircle(authorStickOriginX, authorStickOriginY, sr, fill);
             stroke.setColor(0xFF6E2B37);
             stroke.setStrokeWidth(Ui.dp(ctx, 1.2f));
             stroke.setAlpha(170);
-            cv.drawCircle(authorStickOriginX, authorStickOriginY, sr * 0.65f, stroke);
+            cv.drawCircle(authorStickOriginX, authorStickOriginY, sr * 0.80f, stroke);
             stroke.setColor(authorSprintHeld ? 0xFFC22942 : 0xFF8C3B4A);
             stroke.setStrokeWidth(Ui.dp(ctx, authorSprintHeld ? 2.6f : 1.6f));
             stroke.setAlpha(235);
@@ -534,10 +534,10 @@ public class TouchOverlay extends FrameLayout
 
     private void updateAuthorStick(float dx, float dy)
     {
-        float maxR = Ui.dp(ctx, 46) * globalScale, dist = (float) Math.hypot(dx, dy);
+        float maxR = Ui.dp(ctx, 58) * globalScale, dist = (float) Math.hypot(dx, dy);
         if (dist > maxR && dist > 0f) { authorStickDx = dx * (maxR / dist); authorStickDy = dy * (maxR / dist); }
         else { authorStickDx = dx; authorStickDy = dy; }
-        boolean wantRun = dist > maxR * 0.68f;
+        boolean wantRun = dist > maxR * 0.92f;
         if (wantRun && !authorSprintHeld) { authorSprintHeld = true; keyDown(KeyEvent.KEYCODE_SHIFT_LEFT); }
         else if (!wantRun && authorSprintHeld && lastLeftTapTime != -1L) { authorSprintHeld = false; keyUp(KeyEvent.KEYCODE_SHIFT_LEFT); }
 

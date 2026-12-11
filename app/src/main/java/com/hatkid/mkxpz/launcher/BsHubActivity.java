@@ -217,7 +217,7 @@ public class BsHubActivity extends Activity
         List<GameInfo> games = GameLibrary.scan(this, true);
         mGame = null;
         for (GameInfo g : games) {
-            if (g.title != null && g.title.toLowerCase().contains("black") && g.title.toLowerCase().contains("soul")) {
+            if ("RedHoodsWoods".equals(g.dir.getName()) || (g.title != null && g.title.toLowerCase().contains("red hood"))) {
                 mGame = g;
                 break;
             }
@@ -560,7 +560,7 @@ public class BsHubActivity extends Activity
         List<GameInfo> games = GameLibrary.scan(this, true);
         mGame = null;
         for (GameInfo g : games) {
-            if (g.title != null && g.title.toLowerCase().contains("black") && g.title.toLowerCase().contains("soul")) {
+            if ("RedHoodsWoods".equals(g.dir.getName()) || (g.title != null && g.title.toLowerCase().contains("red hood"))) {
                 mGame = g;
                 break;
             }
@@ -658,7 +658,7 @@ public class BsHubActivity extends Activity
             if (!ruDir.isDirectory() && activeData.isDirectory()) {
                 moveOrCopyDir(activeData, ruDir);
             }
-            if (wantEn && !enDir.isDirectory()) {
+            if (wantEn && !new java.io.File(enDir, "CommonEvents.rvdata2").isFile()) {
                 extractSubdirFromZip("Data_en/", enDir);
             }
             java.io.File src = wantEn ? enDir : ruDir;
